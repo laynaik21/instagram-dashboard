@@ -43,7 +43,7 @@ select,input[type=search],input[type=password]{border:1px solid var(--edge);bord
 .runners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;align-content:start}
 .card{border:0;background:none;padding:0;text-align:left;display:block;width:100%;min-width:0}
 .pic{position:relative;aspect-ratio:4/5;background:var(--tint);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .pic .n{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;min-width:30px;text-align:center;padding:4px 8px;border-radius:0 0 9px 0}.hero .pic .n{background:#fff;color:var(--ink);font-size:18px;padding:6px 12px}
 .pic .k{position:absolute;right:8px;bottom:8px;background:rgba(45,33,64,.86);color:#fff;font-size:12px;padding:2px 8px;border-radius:5px}
 .val{font-size:20px;font-weight:700;margin-top:8px;line-height:1.2}.val small{font-size:13px;font-weight:500;color:var(--soft);margin-left:4px}
@@ -51,6 +51,14 @@ select,input[type=search],input[type=password]{border:1px solid var(--edge);bord
 .cap{font-size:13.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:3px}
 .card:hover .who{text-decoration:underline}
 .gain{color:var(--up);font-weight:600}
+/* compare */
+#pick{padding:26px 0 0}#pick .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pick h2{font-size:17px;display:inline}#pick h2+span{color:var(--soft);font-size:14px;margin-left:10px}
+.chip{border:1px solid var(--edge);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;line-height:1.25;text-align:left}.chip small{color:var(--soft);font-size:12.5px;margin-left:5px}
+.chip:hover{background:var(--tint)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}.chip[aria-pressed=true] small{color:#CFC3D9;font-weight:400}
+.vs{display:grid;gap:28px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.vs>div{border-top:3px solid var(--ink);padding-top:12px;min-width:0}
+.vs h3{font-size:18px;line-height:1.25}.vs .facts{margin:12px 0 18px;gap:10px}.vs .facts b{font-size:19px}.vs .facts .best{color:var(--key)}
+.vs .posts{display:grid;gap:18px 12px;grid-template-columns:repeat(var(--c),minmax(0,1fr))}.vs .who{display:none}
+.multi{display:grid;gap:22px}.multi h3{font-size:15px;font-weight:600}.multi .plot{height:150px}
 /* numbers */
 .tw{overflow-x:auto;border-top:2px solid var(--ink)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -84,10 +92,10 @@ dialog{border:0;border-radius:14px;padding:0;width:min(940px,94vw);max-height:92
 #lock form{background:#fff;border-radius:14px;overflow:hidden;width:min(380px,100%)}#lock form::before{content:"";display:block;height:6px;background:var(--grad)}
 #lock div{padding:26px 28px 28px;display:grid;gap:14px}#lock h1{font-size:22px}#lock label{font-size:14px}#lock input[type=password]{width:100%;margin-top:5px;font-size:16px}
 #lock button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:600}#lock .msg{color:var(--down);font-size:14px;min-height:20px}
-@media(max-width:1000px){.lead{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero .pic{aspect-ratio:4/5}.hero .txt{align-self:center}}
+@media(max-width:1000px){.vs .posts{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero .pic{aspect-ratio:4/5}.hero .txt{align-self:center}}
 @media(max-width:680px){.wrap{padding:0 16px}.bar{gap:0 14px;padding-top:10px}.bar h1{font-size:17px}.stamp{font-size:12px}nav{order:3;width:100%}nav button{min-height:44px;padding:0 0;margin-right:22px}nav button[aria-selected=true]::after{left:0;right:0}
 section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero .pic{aspect-ratio:1}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
-.seg{max-width:100%;overflow-x:auto}.set>select,.set>input{flex:1 1 140px;min-width:0}.post{grid-template-columns:1fr}.post .pic{min-height:300px}.post .in{padding:18px}.plot{height:180px}}
+.seg{max-width:100%;overflow-x:auto}.set>select,.set>input{flex:1 1 140px;min-width:0}.post{grid-template-columns:1fr}.post .pic{min-height:300px}.post .in{padding:18px}.plot{height:180px}#pick .row{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding:0 16px 4px 0}.chip{white-space:nowrap;flex:none}.vs{grid-template-columns:1fr}.vs .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.pic img{transition:transform .25s}.card:hover .pic img,.hero:hover .pic img{transform:scale(1.025)}}
 </style>
 </head>
@@ -105,6 +113,7 @@ section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat
   <span class="stamp" id="stamp"></span><button id="share" type="button" hidden>Copy share link</button></div></header>
 <div id="warn" class="warn" hidden><div class="wrap"></div></div>
 <main class="wrap">
+  <div id="pick"></div>
   <section>
     <div class="head"><div><h2 id="topTitle"></h2><p id="topSub"></p></div>
       <div class="set"><div class="seg" id="topMetric"></div><div class="seg" id="topPeriod"></div><div class="seg" id="topEach"></div></div></div>
@@ -117,7 +126,7 @@ section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat
   </section>
   <section>
     <div class="head"><div><h2 id="dayTitle"></h2><p id="daySub"></p></div><div class="set"><select id="dayWho" aria-label="Account"></select></div></div>
-    <div class="plot" id="days"></div>
+    <div id="days"></div>
   </section>
   <section>
     <div class="head"><div><h2>All posts</h2><p id="allSub"></p></div>
@@ -157,6 +166,9 @@ function range(p){
 const words=p=>{const[a,b]=range(p);return p==="1"?"Posted in the last 24 hours":`Posted ${date(a)} to ${date(p==="w"||p==="m"?b-1:NOW,1)}`};
 const inRange=(a,b,hs)=>DB.posts.filter(p=>p.t>=a&&p.t<b&&hs.has(p.a));
 const group=g=>DB.accounts.filter(a=>a.g===g);
+const PICK={1:[],2:[]};                        // accounts chosen to compare, for each part
+const chosen=g=>PICK[g].length?group(g).filter(a=>PICK[g].includes(a.h)):group(g);
+const side=()=>{const n=PICK[S.g].length;return n>1&&n<5};
 
 /* ---------- pictures */
 const cache=new Map();
@@ -182,18 +194,38 @@ function value(p,m){const[unit,,f]=METRIC[m];if(m==="n")return`+${num(p.gain)}<s
   if(m==="v"&&p.v==null)return`${num(eng(p))}<small>engagement</small>`;return`${num(f(p))}<small>${unit}</small>`}
 const card=(p,rank,m)=>`<button class="card" data-open="${p.x}">${pic(p,rank)}<div class="val">${value(p,m)}</div><div class="who">${esc(ACC[p.a].name)}</div><div class="sub">${date(p.t)}, ${clock(p.t)}${m!=="n"&&p.gain>0?"<br>"+gain(p):""}</div><div class="cap">${esc(p.c||"No caption")}</div></button>`;
 
+function drawPick(){
+  const all=group(S.g),p=PICK[S.g],what=S.g===1?"pages":"leaders";
+  $("#pick").innerHTML=`<h2>Compare</h2><span>${p.length===0?`Choose 2 to 4 ${what} to see them side by side`:p.length===1?`Choose one more to compare`:p.length>4?`${p.length} ${what} chosen. Side by side works with up to 4`:`${p.length} ${what} chosen`}</span>
+   <div class="row"><button class="chip" data-pick="" aria-pressed="${!p.length}">All ${what}</button>${all.map(a=>`<button class="chip" data-pick="${a.h}" aria-pressed="${p.includes(a.h)}">${esc(a.name)}${a.role?`<small>${esc(a.role.replace(/^CM, /,""))}</small>`:""}</button>`).join("")}</div>`}
+$("#pick").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;const h=b.dataset.pick,p=PICK[S.g];
+  PICK[S.g]=!h?[]:p.includes(h)?p.filter(x=>x!==h):[...p,h];try{localStorage.setItem("dash-pick",JSON.stringify(PICK))}catch{}
+  Object.assign(S,{who:"",day:"",shown:24});const y=scrollY;draw();scrollTo(0,y);const again=[...document.querySelectorAll("[data-pick]")].find(x=>x.dataset.pick===h);if(again)again.focus({preventScroll:true})};
+
+function drawSides(el){ // each chosen account in its own column, with its own best posts
+  const f=METRIC[S.metric][2],[a,b]=range(S.tp),rows=chosen(S.g).map(x=>stats(x,S.tp));
+  const cols={2:4,3:3,4:2}[rows.length],show=cols===3?6:4;
+  rows.forEach(r=>r.per=r.vids?r.v/r.vids:null);
+  const best=k=>Math.max(...rows.map(r=>r[k]??-1)),fact=(r,k,t,fmt)=>`<div><b class="${r[k]!=null&&r[k]>0&&r[k]===best(k)?"best":""}">${r[k]==null?"–":fmt(r[k])}</b><span>${t}</span></div>`;
+  el.innerHTML=`<div class="vs" style="--n:${rows.length};--c:${cols}">${rows.map(r=>{const l=inRange(a,b,new Set([r.a.h])).filter(p=>f(p)>0).sort((x,y)=>f(y)-f(x)).slice(0,show);
+    return`<div><h3>${esc(r.a.name)}</h3><div class="sub">${esc(r.a.role||"@"+r.a.h)}</div>
+     <div class="facts">${fact(r,"n","Followers",num)}${fact(r,"posts","Posts",num)}${fact(r,"v","Views",num)}${fact(r,"per","Views per video",num)}${fact(r,"avg","Engagement per post",num)}${fact(r,"rate","Engagement rate",v=>v.toFixed(2)+"%")}</div>
+     <div class="posts">${l.map((p,i)=>card(p,i+1,S.metric)).join("")||`<p class="none" style="grid-column:1/-1">${!r.a.since?"Still loading":S.metric==="n"?"Growth since yesterday shows after two days of updates.":"No posts in this period."}</p>`}</div></div>`}).join("")}</div>`;
+  watch(el)}
+
 function drawTop(){
   segOrdered("#topMetric",["v","e","n"],{v:"Most viewed",e:"Most engagement",n:"Growing now"},"metric",drawTop);
   segOrdered("#topPeriod",["1","7","30","w","m"],PERIODS,"tp",drawTop);
 
   seg("#topEach",S.g===1?{0:"Overall",1:"One per page"}:{0:"Overall",1:"One per leader"},"each",drawTop);
-  const f=METRIC[S.metric][2],[a,b]=range(S.tp),hs=new Set(group(S.g).map(x=>x.h));
+  $("#topEach").hidden=side();
+  const f=METRIC[S.metric][2],[a,b]=range(S.tp),hs=new Set(chosen(S.g).map(x=>x.h));
   let list=inRange(a,b,hs).filter(p=>f(p)>0).sort((x,y)=>f(y)-f(x));
   if(S.each){const had=new Set;list=list.filter(p=>!had.has(p.a)&&had.add(p.a))}
   list=list.slice(0,9);
   $("#topTitle").textContent=S.metric==="n"?"Growing now":METRIC[S.metric][1]+({1:" in 24 hours",7:" in 7 days",30:" in 30 days",w:" last week",m:" last month"})[S.tp];
   $("#topSub").textContent=words(S.tp)+(S.metric==="v"?". Instagram gives views only for reels and videos":"");
-  const el=$("#top"),h=list[0];
+  const el=$("#top"),h=list[0];if(side())return drawSides(el);
   el.innerHTML=!h?`<p class="none">${S.metric==="n"?"Growth since yesterday shows after two days of updates.":"No posts in this period."}</p>`:
    `<div class="lead"><button class="hero" data-open="${h.x}">${pic(h,1)}<div class="txt"><div class="big">${value(h,S.metric)}</div><div class="who" style="margin-top:10px;font-size:17px">${esc(ACC[h.a].name)}</div>
     <div class="sub">${date(h.t)}, ${clock(h.t)}</div><div class="cap" style="-webkit-line-clamp:3;margin-top:8px">${esc(h.c||"No caption")}</div>
@@ -220,7 +252,7 @@ function drawTable(){
   const leaders=S.g===2;$("#with").hidden=!leaders;if(leaders)seg("#with",{0:"Leaders only",1:"With our pages"},"with",drawTable);
   segOrdered("#period",["1","7","30","w","m"],PERIODS,"period",()=>{drawTable();drawDays();S.shown=24;drawWall()});
   const[s,e,ps,pe]=range(S.period);
-  let rows=[...group(S.g),...(leaders&&S.with?group(1):[])].map(a=>stats(a,S.period));
+  let rows=[...chosen(S.g),...(leaders&&S.with?group(1):[])].map(a=>stats(a,S.period));
   if(S.tab)rows.sort((x,y)=>S.tab==="name"?S.dir*-1*x.a.name.localeCompare(y.a.name):(x[S.tab]==null)-(y[S.tab]==null)||S.dir*(x[S.tab]-y[S.tab]));
   $("#tabSub").textContent=words(S.period)+", compared with "+(S.period==="1"?"the 24 hours before":date(ps)+" to "+date(pe-1));
   $("#tab").innerHTML="<thead><tr>"+COLS.map(([k,t])=>`<th${S.tab===k?` aria-sort="${S.dir<0?"descending":"ascending"}"`:""}><button data-c="${k}">${t}${S.tab===k?(S.dir<0?" ↓":" ↑"):""}</button></th>`).join("")+"</tr></thead><tbody>"+
@@ -233,25 +265,30 @@ function drawTable(){
 
 /* ---------- columns */
 function columns(el,data,unit){ // data: [label, value, tooltip lines]
-  const W=el.clientWidth||600,H=el.clientHeight,B=22,T=18,n=data.length,top=Math.max(...data.map(d=>d[1]),1),w=W/n,bw=Math.min(w-2,46),every=Math.ceil(n/(W/52)),mx=data.findIndex(d=>d[1]===top);
+  const W=el.clientWidth||600,H=el.clientHeight,B=22,T=18,n=data.length,top=Math.max(...data.map(d=>d[1]),1),w=W/n,bw=Math.min(w-2,46),every=Math.ceil(n/(W/52)),mx=data.findIndex(d=>d[1]===Math.max(...data.map(e=>e[1])));
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(unit)}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="#BFAFCB"/>`+data.map((d,i)=>{const h=d[1]?Math.max(2,(H-B-T)*d[1]/top):0,x=i*w+(w-bw)/2,y=H-B-h,r=Math.min(4,h,bw/2);
     return`<g tabindex="0" data-i="${i}"><rect x="${i*w}" y="0" width="${w}" height="${H-B}" fill="transparent"/>${h?`<rect class="b" x="${x}" y="${y}" width="${bw}" height="${h}" rx="${r}"/><rect class="b" x="${x}" y="${H-B-Math.min(h/2,5)}" width="${bw}" height="${Math.min(h/2,5)}"/>`:""}${(i===mx||i===n-1&&w>40||w>58)&&d[1]?`<text x="${i*w+w/2}" y="${y-6}" text-anchor="middle" style="fill:#2D2140">${num(d[1])}</text>`:""}${i%every===0?`<text x="${i*w+w/2}" y="${H-5}" text-anchor="middle">${d[0]}</text>`:""}</g>`}).join("")+"</svg>";
   const tip=$("#tip"),show=g=>{const d=data[g.dataset.i],r=g.getBoundingClientRect(),bar=g.querySelector(".b"),y=(bar||g).getBoundingClientRect().top;tip.innerHTML=`<b>${full(d[1])} ${unit}</b>${d[2]}`;(el.closest("dialog")||document.body).append(tip);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-22)+"px"};
   el.querySelectorAll("g").forEach(g=>{g.onmouseenter=g.onfocus=g.onclick=()=>show(g);g.onmouseleave=g.onblur=()=>tip.hidden=true})}
-const options=(first,sel)=>`<option value="">${first}</option>`+group(S.g).map(a=>`<option value="${a.h}"${sel===a.h?" selected":""}>${esc(a.name)}</option>`).join("");
+const options=(first,sel)=>`<option value="">${first}</option>`+chosen(S.g).map(a=>`<option value="${a.h}"${sel===a.h?" selected":""}>${esc(a.name)}</option>`).join("");
 function drawDays(){
-  $("#dayWho").innerHTML=options(S.g===1?"All our pages":"All leaders",S.day);$("#dayWho").onchange=e=>{S.day=e.target.value;drawDays()};
-  const p=S.period==="1"?"7":S.period;let[a,b]=range(p);const hs=new Set(S.day?[S.day]:group(S.g).map(x=>x.h));
-  const start=midnight(a)+(p==="7"||p==="30"?DAY:0),data=[];
-  for(let t=start;t<b;t+=DAY){const l=inRange(t,t+DAY,hs),v=l.reduce((s,x)=>s+(x.v||0),0);data.push([date(t),v,`${date(t)}: ${l.length} post${l.length===1?"":"s"}, ${num(l.reduce((s,x)=>s+eng(x),0))} engagement`])}
-  $("#dayTitle").textContent="Views by posting day";$("#daySub").textContent=(S.day?ACC[S.day].name:S.g===1?"All our pages":"All leaders")+". Views so far on the posts published each day";
-  columns($("#days"),data,"views")}
+  const many=side(),all=S.g===1?"All our pages":"All leaders",some=PICK[S.g].length?"All chosen":all;
+  $("#dayWho").hidden=many;$("#dayWho").innerHTML=options(some,S.day);$("#dayWho").onchange=e=>{S.day=e.target.value;drawDays()};
+  const p=S.period==="1"?"7":S.period,[a,b]=range(p),start=midnight(a)+(p==="7"||p==="30"?DAY:0);
+  const series=hs=>{const data=[];for(let t=start;t<b;t+=DAY){const l=inRange(t,t+DAY,hs),v=l.reduce((s,x)=>s+(x.v||0),0);data.push([date(t),v,`${date(t)}: ${l.length} post${l.length===1?"":"s"}, ${num(l.reduce((s,x)=>s+eng(x),0))} engagement`])}return data};
+  $("#dayTitle").textContent="Views by posting day";const el=$("#days");
+  if(many){const sets=chosen(S.g).map(x=>[x,series(new Set([x.h]))]);
+    $("#daySub").textContent="Views so far on the posts published each day. Each chart has its own scale, so read the numbers to compare";
+    el.className="multi";el.innerHTML=sets.map(([x])=>`<div><h3>${esc(x.name)}</h3><div class="plot"></div></div>`).join("");
+    el.querySelectorAll(".plot").forEach((q,i)=>columns(q,sets[i][1],"views"));return}
+  $("#daySub").textContent=(S.day?ACC[S.day].name:some)+". Views so far on the posts published each day";
+  el.className="";el.innerHTML='<div class="plot"></div>';columns(el.firstChild,series(new Set(S.day?[S.day]:chosen(S.g).map(x=>x.h))),"views")}
 
 /* ---------- all posts */
 const SORT={v:["Most viewed",p=>p.v??-1],e:["Most engagement",eng],l:["Most liked",p=>p.l||0],m:["Most comments",p=>p.m||0],n:["Growing now",p=>p.gain||0],t:["Newest first",p=>p.t]};
 function drawWall(){
-  $("#who").innerHTML=options(S.g===1?"All pages":"All leaders",S.who);$("#sort").innerHTML=Object.entries(SORT).map(([k,v])=>`<option value="${k}"${S.sort===k?" selected":""}>${v[0]}</option>`).join("");$("#kind").value=S.kind;
-  const[a,b]=range(S.period),hs=new Set(S.who?[S.who]:group(S.g).map(x=>x.h)),q=S.find.toLowerCase(),f=SORT[S.sort][1];
+  $("#who").innerHTML=options(PICK[S.g].length?"All chosen":S.g===1?"All pages":"All leaders",S.who);$("#sort").innerHTML=Object.entries(SORT).map(([k,v])=>`<option value="${k}"${S.sort===k?" selected":""}>${v[0]}</option>`).join("");$("#kind").value=S.kind;
+  const[a,b]=range(S.period),hs=new Set(S.who?[S.who]:chosen(S.g).map(x=>x.h)),q=S.find.toLowerCase(),f=SORT[S.sort][1];
   const list=inRange(a,b,hs).filter(p=>(!S.kind||(S.kind==="v")===(p.k==="Reel"||p.k==="Video"))&&(!q||p.c.toLowerCase().includes(q))).sort((x,y)=>f(y)-f(x)||eng(y)-eng(x));
   $("#allSub").textContent=`${words(S.period)}. ${list.length.toLocaleString("en-US")} post${list.length===1?"":"s"}`;
   const m=S.sort==="n"?"n":S.sort==="v"||S.sort==="t"?"v":"e",el=$("#wall");
@@ -270,10 +307,11 @@ function openPost(p){
   d.showModal();watch(d);if(h.length>1)columns(d.querySelector(".plot"),h.map(x=>[date(isoTime(x[0])),x[k],date(isoTime(x[0]),1)]),isV?"views":"engagement")}
 
 /* ---------- start */
-function draw(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.g===S.g));drawTop();drawTable();drawDays();drawWall()}
+function draw(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.g===S.g));drawPick();drawTop();drawTable();drawDays();drawWall()}
 function start(db){
   DB=db;NOW=db.updated;const today=iso(NOW);
   db.accounts.forEach(a=>ACC[a.h]=a);
+  try{const k=JSON.parse(localStorage.getItem("dash-pick"));for(const g of[1,2])PICK[g]=(k[g]||[]).filter(h=>ACC[h]&&ACC[h].g===g)}catch{}
   db.posts.forEach((p,x)=>{p.x=x;const k=p.v!=null?1:2,last=p.h.filter(h=>h[0]<today).pop(),cur=k===1?p.v:eng(p);
     p.gain=last?Math.max(0,cur-last[k]):p.t>=NOW-DAY?cur:0});
   if(!db.posts.some(p=>p.h[0]&&p.h[0][0]<today))db.posts.forEach(p=>p.gain=0);
