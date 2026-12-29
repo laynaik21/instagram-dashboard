@@ -206,6 +206,7 @@ function followers(a,s,e){ // counts saved nearest to the start and end
   const last=e>=NOW?f[f.length-1]:near(e),first=near(s);if(first[0]>=last[0])return{n:last[1]};
   return{n:last[1],d:last[1]-first[1],pc:first[1]?100*(last[1]-first[1])/first[1]:null,from:first[0],part:Math.abs(isoTime(first[0])-midnight(s))>1.5*DAY}}
 function stats(a,p){const[s,e,ps,pe]=range(p),hs=new Set([a.h]),now=inRange(s,e,hs),old=inRange(ps,pe,hs);
+  if(!a.since)return{a,f:{}};
   const sum=(l,f)=>l.reduce((x,y)=>x+(f(y)||0),0),v=sum(now,x=>x.v),en=sum(now,eng),f=followers(a,s,e);
   // Newer posts have had less time to collect views. So for rolling periods, the earlier posts are counted with the numbers they had
   // that many days ago. Finished weeks and months are compared as they stand.
@@ -223,8 +224,8 @@ function drawTable(){
   if(S.tab)rows.sort((x,y)=>S.tab==="name"?S.dir*-1*x.a.name.localeCompare(y.a.name):(x[S.tab]==null)-(y[S.tab]==null)||S.dir*(x[S.tab]-y[S.tab]));
   $("#tabSub").textContent=words(S.period)+", compared with "+(S.period==="1"?"the 24 hours before":date(ps)+" to "+date(pe-1));
   $("#tab").innerHTML="<thead><tr>"+COLS.map(([k,t])=>`<th${S.tab===k?` aria-sort="${S.dir<0?"descending":"ascending"}"`:""}><button data-c="${k}">${t}${S.tab===k?(S.dir<0?" ↓":" ↑"):""}</button></th>`).join("")+"</tr></thead><tbody>"+
-   rows.map(r=>`<tr class="${leaders&&r.a.g===1?"ours":""} ${S.who===r.a.h?"on":""}"><td><button data-who="${r.a.g===S.g?r.a.h:""}"><b>${esc(r.a.name)}</b><span class="sub">${esc(r.a.error||r.a.role||"@"+r.a.h)}</span></button></td>
-    <td title="${full(r.n)}">${num(r.n)}</td><td>${sign(r.d,0,"")}${r.f.part?"*":""}</td><td>${sign(r.pc,2)}${r.f.part&&r.pc!=null?"*":""}</td><td>${r.posts}</td><td>${r.vids}</td><td title="${full(r.v)}">${num(r.v)}</td><td>${sign(r.vc)}</td>
+   rows.map(r=>`<tr class="${leaders&&r.a.g===1?"ours":""} ${S.who===r.a.h?"on":""}"><td><button data-who="${r.a.g===S.g?r.a.h:""}"><b>${esc(r.a.name)}</b><span class="sub">${esc(!r.a.since?"Still loading":r.a.error||r.a.role||"@"+r.a.h)}</span></button></td>
+    <td title="${full(r.n)}">${num(r.n)}</td><td>${sign(r.d,0,"")}${r.f.part?"*":""}</td><td>${sign(r.pc,2)}${r.f.part&&r.pc!=null?"*":""}</td><td>${r.posts??"–"}</td><td>${r.vids??"–"}</td><td title="${full(r.v)}">${num(r.v)}</td><td>${sign(r.vc)}</td>
     <td title="${full(r.e)}">${num(r.e)}</td><td>${sign(r.ec)}</td><td>${num(r.avg)}</td><td>${r.rate==null?"–":r.rate.toFixed(2)+"%"}</td></tr>`).join("")+"</tbody>";
   const part=rows.filter(r=>r.f.part).map(r=>r.f.from).sort()[0],none=rows.every(r=>r.d==null),ap=rows.filter(r=>r.a.apify).map(r=>r.a.name);
   $("#tabNote").textContent="Engagement = likes + comments + reposts. Engagement rate = engagement per post as a share of followers."+
@@ -277,13 +278,14 @@ function start(db){
     p.gain=last?Math.max(0,cur-last[k]):p.t>=NOW-DAY?cur:0});
   if(!db.posts.some(p=>p.h[0]&&p.h[0][0]<today))db.posts.forEach(p=>p.gain=0);
   $("#lock").hidden=true;$("#app").hidden=false;$("#stamp").textContent=`Updated ${date(NOW,1)}, ${clock(NOW)}`;
-  const w=[],old=(Date.now()/1000-NOW)/DAY,bad=db.accounts.filter(a=>a.error).map(a=>a.name);
+  const w=[],old=(Date.now()/1000-NOW)/DAY,bad=db.accounts.filter(a=>a.error&&a.since).map(a=>a.name),soon=db.accounts.filter(a=>!a.since).map(a=>a.name);
   if(window.PREVIEW)w.push("Preview: every number and picture here is invented, only to show how the dashboard works.");
   else if(old>1.2)w.push(`These numbers are ${Math.floor(old)} day${old<2?"":"s"} old. The automatic update has stopped.`);
   if(db.key_days!=null&&db.key_days<=10)w.push(`The Instagram key stops working in ${db.key_days} days. Renew it.`);
   if(bad.length)w.push(`Not updated in the last run: ${bad.join(", ")}.`);
+  if(soon.length)w.push(`Still loading: ${soon.join(", ")}. Their posts arrive in the next updates.`);
   $("#warn").hidden=!w.length;$("#warn div").textContent=w.join(" ");
-  $("#foot").textContent="Numbers are updated four times a day. Posts from the last 65 days are checked again every day, and those from the last 10 days at every update. Shares and saves are not given by Instagram for these accounts.";
+  $("#foot").textContent="Numbers are updated seven times a day. Posts from the last 7 days are checked at every update, and those from the last 65 days about once a day. Shares and saves are not given by Instagram for these accounts.";
   draw()}
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.g!==S.g){Object.assign(S,{g:+b.dataset.g,day:"",who:"",tab:null,shown:24});draw();scrollTo(0,0)}};
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)return openPost(DB.posts[o.dataset.open]);

@@ -1,6 +1,6 @@
 # Instagram dashboard
 
-Updates itself four times a day through GitHub Actions and is hosted on GitHub Pages. The data and pictures are encrypted,
+Updates itself seven times a day through GitHub Actions and is hosted on GitHub Pages. The data and pictures are encrypted,
 so the page shows nothing without the passcode.
 
 ## Secrets (Settings > Secrets and variables > Actions)

@@ -30,9 +30,10 @@ DATA, SITE, THUMBS = HERE / "data", HERE / "_site", HERE / "data" / "t"
 IST = timezone(timedelta(hours=5, minutes=30))
 GRAPH = "https://graph.facebook.com/v27.0"
 APIFY = "https://api.apify.com/v2/actors/apify~instagram-scraper/run-sync-get-dataset-items"
-FULL_DAYS = 65   # once a day, posts this old are refreshed; enough to cover last month
+FULL_DAYS = 65   # about once a day, posts this old are refreshed; enough to cover last month
 FIRST_DAYS = 95  # the first run reads further back, so last month can be compared with the month before it
-QUICK_DAYS = 10  # the other runs of the day refresh only these, because Instagram limits requests per hour
+QUICK_DAYS = 7   # every run refreshes these
+CALLS = 50       # requests per run. Instagram stopped us at about 60 in an hour, and the daily PDF report needs some too
 KEEP_DAYS = 400  # numbers are kept this long
 ROUNDS = 600_000
 FIELDS = ("caption,like_count,comments_count,view_count,timestamp,permalink,media_type,media_product_type,"
@@ -98,7 +99,11 @@ def make_session():
     return s
 
 
+used = [0]
+
+
 def ask(session, env, handle, inner):
+    used[0] += 1
     r = session.get(f"{GRAPH}/{env['IG_USER_ID']}", timeout=90,
                     params={"fields": f"business_discovery.username({handle}){{{inner}}}"},
                     headers={"Authorization": f"Bearer {env['IG_ACCESS_TOKEN']}"})
@@ -285,44 +290,60 @@ def update(env, key):
     now = datetime.now(IST)
     today, session = f"{now:%Y-%m-%d}", make_session()
     before = {a["h"]: a for a in db["accounts"]}
-    accounts, posts, limited = [], db["posts"], False
-    for n, a in enumerate(read_accounts(env["ACCOUNTS"]), start=1):
+    accounts, posts = read_accounts(env["ACCOUNTS"]), db["posts"]
+    for n, a in enumerate(accounts, start=1):
         old = before.get(a["h"], {})
-        a["f"], a["full"], a["error"], a["at"], a["since"] = old.get("f", []), old.get("full", ""), None, old.get("at"), old.get("since")
-        first = not a["full"]
-        accounts.append(a)
-        if limited:
-            a["error"] = "Not updated in the last run"
-            continue
+        a.update({"f": old.get("f", []), "full": old.get("full", ""), "at": old.get("at"), "since": old.get("since"), "error": None})
+        a["n"] = n
+
+    def read(a, days):
+        nonlocal posts
+        first, start, complete = not a["since"], now - timedelta(days=days), True
         try:
-            if a["apify"]:  # paid per post, so once a day, with a longer look back on Mondays
-                if a["full"] == today:
-                    print(f"account {n}: already read today")
-                    continue
-                days = FIRST_DAYS if first else 35 if now.weekday() == 0 else 7
-                start = now - timedelta(days=days)
+            if a["apify"]:
                 followers, new, complete = read_apify(env, a["h"], start)
             else:
-                days = FIRST_DAYS if first else FULL_DAYS if a["full"] != today else QUICK_DAYS
-                start, complete = now - timedelta(days=days), True
                 followers, new = read_official(session, env, a["h"], start)
-        except Stop as e:
-            if str(e) != "LIMIT":
-                raise
-            limited, a["error"] = True, "Not updated in the last run"
-            print("Instagram's hourly limit was reached. The rest is read in the next run.")
-            continue
         except (RuntimeError, requests.RequestException, KeyError, ValueError) as e:
             a["error"] = "Could not be read in the last run"
-            print(f"account {n}: {e if type(e) is RuntimeError else type(e).__name__}")
-            continue
+            print(f"account {a['n']}: {e if type(e) is RuntimeError else type(e).__name__}")
+            return
         posts = merge(posts, new, a["h"], start, complete, today)
-        a["full"], a["at"] = today, int(now.timestamp())
+        a["at"], a["error"] = int(now.timestamp()), None
+        if days > QUICK_DAYS or a["apify"]:
+            a["full"] = today
         if first:
             a["since"] = int(start.timestamp()) if complete else min(p["t"] for p in new)
         if followers is not None:
             a["f"] = [x for x in a["f"] if x[0] != today] + [[today, followers]]
-        print(f"account {n}: {len(new)} posts from {days} days")
+        print(f"account {a['n']}: {len(new)} posts from {days} days")
+
+    # Paid per post, so once a day, with a longer look back on Mondays
+    for a in accounts:
+        if a["apify"] and (a["full"] != today or not a["since"]):
+            read(a, FIRST_DAYS if not a["since"] else 35 if now.weekday() == 0 else 7)
+    official = [a for a in accounts if not a["apify"]]
+    waiting = [a for a in official if a["since"]]
+    try:
+        for a in sorted(waiting, key=lambda a: a["at"] or 0):  # new posts of every account first
+            read(a, QUICK_DAYS)
+        # then older posts, new accounts first and after them the ones that have waited longest
+        for a in sorted(official, key=lambda a: (bool(a["since"]), a["full"])):
+            if a["full"] == today and a["since"]:
+                continue
+            if used[0] >= CALLS:
+                print("The rest of the older posts are refreshed in the next runs.")
+                break
+            read(a, FULL_DAYS if a["since"] else FIRST_DAYS)
+    except Stop as e:
+        if str(e) != "LIMIT":
+            raise
+        print("Instagram's hourly limit was reached. The rest is read in the next run.")
+        for a in waiting:
+            if a["at"] != int(now.timestamp()):
+                a["error"] = "Not updated in the last run"
+    for a in accounts:
+        del a["n"]
     if all(a["error"] for a in accounts):
         raise Stop("No account could be read.")
     handles = {a["h"] for a in accounts}
