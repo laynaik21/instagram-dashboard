@@ -41,7 +41,7 @@ select,input[type=search],input[type=password]{border:1px solid var(--edge);bord
 .hero .txt{padding:16px 18px 18px}.hero .big{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.02em}.hero .big small{font-size:16px;font-weight:500;letter-spacing:0;color:#CFC3D9;margin-left:6px}
 .hero .cap{color:#E3DCEA}.hero .who{color:#fff}.hero .sub{color:#CFC3D9}
 .runners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;align-content:start}
-.card{border:0;background:none;padding:0;text-align:left;display:block;width:100%;min-width:0}
+.runners,.wall,.vs .posts{align-items:start}.card{border:0;background:none;padding:0;text-align:left;display:block;width:100%;min-width:0}
 .pic{position:relative;aspect-ratio:4/5;background:var(--tint);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .pic .n{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;min-width:30px;text-align:center;padding:4px 8px;border-radius:0 0 9px 0}.hero .pic .n{background:#fff;color:var(--ink);font-size:18px;padding:6px 12px}
@@ -52,9 +52,13 @@ select,input[type=search],input[type=password]{border:1px solid var(--edge);bord
 .card:hover .who{text-decoration:underline}
 .gain{color:var(--up);font-weight:600}
 /* compare */
-#pick{padding:26px 0 0}#pick .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pick h2{font-size:17px;display:inline}#pick h2+span{color:var(--soft);font-size:14px;margin-left:10px}
-.chip{border:1px solid var(--edge);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;line-height:1.25;text-align:left}.chip small{color:var(--soft);font-size:12.5px;margin-left:5px}
-.chip:hover{background:var(--tint)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}.chip[aria-pressed=true] small{color:#CFC3D9;font-weight:400}
+#pick{position:relative}#pick .open{display:flex;align-items:center;justify-content:space-between;gap:10px;width:176px;border:1px solid var(--edge);border-radius:8px;background:#fff;padding:8px 13px;font-size:14px;text-align:left}
+#pick .open::after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}#pick .open[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#pick .open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pick .open.on{background:var(--ink);color:#fff;font-weight:600}#pick .open.on::after{border-color:#fff}
+#pickList{position:absolute;z-index:4;left:0;top:calc(100% + 6px);width:310px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--edge);border-radius:10px;box-shadow:0 10px 30px rgba(45,33,64,.18);padding:6px}
+#pickList .all{max-height:min(400px,55vh);overflow-y:auto}#pickList label{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;font-size:14px;cursor:pointer}#pickList label:hover{background:var(--tint)}
+#pickList label:first-child{font-weight:600;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}#pickList input{accent-color:var(--key);width:17px;height:17px;margin:0;flex:none}#pickList small{color:var(--soft);font-size:12.5px;margin-left:auto;text-align:right}
+#pickList p{font-size:13px;color:var(--soft);padding:8px 10px 5px;border-top:1px solid var(--line);margin-top:4px}
 .vs{display:grid;gap:28px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.vs>div{border-top:3px solid var(--ink);padding-top:12px;min-width:0}
 .vs h3{font-size:18px;line-height:1.25}.vs .facts{margin:12px 0 18px;gap:10px}.vs .facts b{font-size:19px}.vs .facts .best{color:var(--key)}
 .vs .posts{display:grid;gap:18px 12px;grid-template-columns:repeat(var(--c),minmax(0,1fr))}.vs .who{display:none}
@@ -95,7 +99,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(940px,94vw);max-height:92
 @media(max-width:1000px){.vs .posts{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero .pic{aspect-ratio:4/5}.hero .txt{align-self:center}}
 @media(max-width:680px){.wrap{padding:0 16px}.bar{gap:0 14px;padding-top:10px}.bar h1{font-size:17px}.stamp{font-size:12px}nav{order:3;width:100%}nav button{min-height:44px;padding:0 0;margin-right:22px}nav button[aria-selected=true]::after{left:0;right:0}
 section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero .pic{aspect-ratio:1}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
-.seg{max-width:100%;overflow-x:auto}.set>select,.set>input{flex:1 1 140px;min-width:0}.post{grid-template-columns:1fr}.post .pic{min-height:300px}.post .in{padding:18px}.plot{height:180px}#pick .row{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding:0 16px 4px 0}.chip{white-space:nowrap;flex:none}.vs{grid-template-columns:1fr}.vs .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{max-width:100%;overflow-x:auto}.set>select,.set>input{flex:1 1 140px;min-width:0}.post{grid-template-columns:1fr}.post .pic{min-height:300px}.post .in{padding:18px}.plot{height:180px}.vs{grid-template-columns:1fr}.vs .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.pic img{transition:transform .25s}.card:hover .pic img,.hero:hover .pic img{transform:scale(1.025)}}
 </style>
 </head>
@@ -113,10 +117,9 @@ section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat
   <span class="stamp" id="stamp"></span><button id="share" type="button" hidden>Copy share link</button></div></header>
 <div id="warn" class="warn" hidden><div class="wrap"></div></div>
 <main class="wrap">
-  <div id="pick"></div>
   <section>
     <div class="head"><div><h2 id="topTitle"></h2><p id="topSub"></p></div>
-      <div class="set"><div class="seg" id="topMetric"></div><div class="seg" id="topPeriod"></div><div class="seg" id="topEach"></div></div></div>
+      <div class="set"><div class="seg" id="topMetric"></div><div class="seg" id="topPeriod"></div><div id="pick"><button type="button" class="open" aria-expanded="false" aria-controls="pickList"><span></span></button><div id="pickList" hidden></div></div><div class="seg" id="topEach"></div></div></div>
     <div id="top"></div>
   </section>
   <section>
@@ -195,12 +198,20 @@ function value(p,m){const[unit,,f]=METRIC[m];if(m==="n")return`+${num(p.gain)}<s
 const card=(p,rank,m)=>`<button class="card" data-open="${p.x}">${pic(p,rank)}<div class="val">${value(p,m)}</div><div class="who">${esc(ACC[p.a].name)}</div><div class="sub">${date(p.t)}, ${clock(p.t)}${m!=="n"&&p.gain>0?"<br>"+gain(p):""}</div><div class="cap">${esc(p.c||"No caption")}</div></button>`;
 
 function drawPick(){
-  const all=group(S.g),p=PICK[S.g],what=S.g===1?"pages":"leaders";
-  $("#pick").innerHTML=`<h2>Compare</h2><span>${p.length===0?`Choose 2 to 4 ${what} to see them side by side`:p.length===1?`Choose one more to compare`:p.length>4?`${p.length} ${what} chosen. Side by side works with up to 4`:`${p.length} ${what} chosen`}</span>
-   <div class="row"><button class="chip" data-pick="" aria-pressed="${!p.length}">All ${what}</button>${all.map(a=>`<button class="chip" data-pick="${a.h}" aria-pressed="${p.includes(a.h)}">${esc(a.name)}${a.role?`<small>${esc(a.role.replace(/^CM, /,""))}</small>`:""}</button>`).join("")}</div>`}
-$("#pick").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;const h=b.dataset.pick,p=PICK[S.g];
+  const all=group(S.g),p=PICK[S.g],what=S.g===1?"pages":"leaders",list=$("#pickList"),btn=$("#pick .open");
+  if(list.dataset.g!==String(S.g)){list.dataset.g=S.g; // built once per part, so the list stays still while ticking
+    list.innerHTML=`<div class="all"><label><input type="checkbox" value="">All ${what}</label>${all.map(a=>`<label><input type="checkbox" value="${a.h}">${esc(a.name)}<small>${esc((a.role||"").replace(/^CM, /,""))}</small></label>`).join("")}</div><p></p>`}
+  list.querySelectorAll("input").forEach(x=>x.checked=x.value?p.includes(x.value):!p.length);
+  list.querySelector("p").textContent=p.length>4?"Side by side works with up to 4":p.length===1?"Tick one more to compare":p.length?"Shown side by side":"Tick 2 to 4 to compare side by side";
+  btn.querySelector("span").textContent=!p.length?`All ${what}`:p.length===1?ACC[p[0]].name:`${p.length} ${what}`;btn.classList.toggle("on",p.length>0);btn.setAttribute("aria-label",`Choose ${what} to compare. Now: ${!p.length?"all":p.map(h=>ACC[h].name).join(", ")}`)}
+const openPick=on=>{const l=$("#pickList");l.hidden=!on;$("#pick .open").setAttribute("aria-expanded",on);
+  if(on){l.style.left="0";const r=l.getBoundingClientRect(),w=document.documentElement.clientWidth;if(r.right>w-16)l.style.left=Math.round(w-16-r.right)+"px"}};
+$("#pick .open").onclick=()=>openPick($("#pickList").hidden);
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#pick"))openPick(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pickList").hidden){openPick(false);$("#pick .open").focus()}});
+$("#pickList").onchange=e=>{const h=e.target.value,p=PICK[S.g];
   PICK[S.g]=!h?[]:p.includes(h)?p.filter(x=>x!==h):[...p,h];try{localStorage.setItem("dash-pick",JSON.stringify(PICK))}catch{}
-  Object.assign(S,{who:"",day:"",shown:24});const y=scrollY;draw();scrollTo(0,y);const again=[...document.querySelectorAll("[data-pick]")].find(x=>x.dataset.pick===h);if(again)again.focus({preventScroll:true})};
+  Object.assign(S,{who:"",day:"",shown:24});const y=scrollY;draw();scrollTo(0,y)};
 
 function drawSides(el){ // each chosen account in its own column, with its own best posts
   const f=METRIC[S.metric][2],[a,b]=range(S.tp),rows=chosen(S.g).map(x=>stats(x,S.tp));
@@ -325,7 +336,7 @@ function start(db){
   $("#warn").hidden=!w.length;$("#warn div").textContent=w.join(" ");
   $("#foot").textContent="Numbers are updated seven times a day. Posts from the last 7 days are checked at every update, and those from the last 65 days about once a day. Shares and saves are not given by Instagram for these accounts.";
   draw()}
-document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.g!==S.g){Object.assign(S,{g:+b.dataset.g,day:"",who:"",tab:null,shown:24});draw();scrollTo(0,0)}};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.g!==S.g){openPick(false);Object.assign(S,{g:+b.dataset.g,day:"",who:"",tab:null,shown:24});draw();scrollTo(0,0)}};
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)return openPost(DB.posts[o.dataset.open]);
   const w=e.target.closest("[data-who]");if(w&&w.dataset.who){S.who=S.day=w.dataset.who;S.shown=24;drawTable();drawDays();drawWall();$("#who").scrollIntoView({behavior:"smooth",block:"center"})}
   if(e.target.closest(".close")||e.target===$("#dlg"))$("#dlg").close()});
