@@ -1,0 +1,59 @@
+name: Update dashboard
+on:
+  schedule:
+    - cron: "17 1,7,12,17 * * *"  # 6:47 am, 12:47 pm, 5:47 pm and 10:47 pm India time
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: dashboard
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Get the saved data
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q --depth 1 origin data
+            git worktree add -q --detach data FETCH_HEAD
+          fi
+      - run: pip install -q -r requirements.txt
+      - name: Read Instagram and build the site
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ACCOUNTS: ${{ secrets.ACCOUNTS }}
+          DASH_PASSCODE: ${{ secrets.DASH_PASSCODE }}
+          DASH_OLD_PASSCODE: ${{ secrets.DASH_OLD_PASSCODE }}
+        run: python collect.py ${{ github.event_name == 'push' && '--build-only' || '' }}
+      - name: Save the data
+        if: github.event_name != 'push'
+        run: |
+          # One commit that is replaced each time, so the repository stays small
+          rm -f data/.git && cd data && git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Data"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Keep the schedule switched on
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"

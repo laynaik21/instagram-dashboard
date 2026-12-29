@@ -1,0 +1,5 @@
+data/
+_site/
+.env
+accounts.csv
+__pycache__/

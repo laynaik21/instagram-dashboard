@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Instagram Dashboard</title>
+<style>
+@font-face{font-family:DM;src:url(dm.woff2) format("woff2");font-weight:100 1000;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{color-scheme:light;--ink:#2D2140;--soft:#62566F;--line:#E3DCEA;--edge:#BFAFCB;--tint:#F4F0F7;--key:#A74597;--deep:#8F3480;--up:#1E7A4C;--down:#B3263F;
+--grad:linear-gradient(90deg,#FCCE50,#F5914F 25%,#EC5451 50%,#C54C78 75%,#A74597)}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.45 DM,"Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--key);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+header.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header.top::after{content:"";display:block;height:4px;background:var(--grad)}
+.bar{display:flex;align-items:center;gap:8px 28px;min-height:62px;flex-wrap:wrap}
+.bar h1{font-size:19px;font-weight:700}
+nav{display:flex;align-self:stretch}
+nav button{background:none;border:0;color:#CFC3D9;padding:0 16px;min-height:62px;font-weight:600;position:relative}
+nav button[aria-selected=true]{color:#fff}nav button[aria-selected=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:4px;background:#fff;border-radius:3px 3px 0 0}
+.stamp{margin-left:auto;font-size:13px;color:#CFC3D9}
+#share{background:none;border:1px solid #8C7DA3;border-radius:8px;color:#fff;padding:7px 13px;font-size:14px}#share:hover{background:#43345A}
+.warn{background:#FFF1D6;border-bottom:1px solid #EFD29A;font-size:14px;padding:9px 0}
+h2{font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+section{padding:34px 0 6px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
+.head p{color:var(--soft);font-size:14px;margin-top:2px}
+.head>*{min-width:0;max-width:100%}.set{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;border-right:1px solid var(--edge);background:none;padding:8px 13px;font-size:14px;white-space:nowrap}.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+select,input[type=search],input[type=password]{border:1px solid var(--edge);border-radius:8px;padding:8px 12px;background:#fff;font-size:14px;min-height:39px}
+/* highlights */
+.lead{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,2fr);gap:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--ink);color:#fff;border-radius:12px;overflow:hidden;border:0;text-align:left;padding:0;align-content:start}
+.hero .pic{aspect-ratio:4/4.3;border-radius:0}
+.hero .txt{padding:16px 18px 18px}.hero .big{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.02em}.hero .big small{font-size:16px;font-weight:500;letter-spacing:0;color:#CFC3D9;margin-left:6px}
+.hero .cap{color:#E3DCEA}.hero .who{color:#fff}.hero .sub{color:#CFC3D9}
+.runners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;align-content:start}
+.card{border:0;background:none;padding:0;text-align:left;display:block;width:100%;min-width:0}
+.pic{position:relative;aspect-ratio:4/5;background:var(--tint);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .n{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;min-width:30px;text-align:center;padding:4px 8px;border-radius:0 0 9px 0}.hero .pic .n{background:#fff;color:var(--ink);font-size:18px;padding:6px 12px}
+.pic .k{position:absolute;right:8px;bottom:8px;background:rgba(45,33,64,.86);color:#fff;font-size:12px;padding:2px 8px;border-radius:5px}
+.val{font-size:20px;font-weight:700;margin-top:8px;line-height:1.2}.val small{font-size:13px;font-weight:500;color:var(--soft);margin-left:4px}
+.who{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:13px;color:var(--soft)}
+.cap{font-size:13.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:3px}
+.card:hover .who{text-decoration:underline}
+.gain{color:var(--up);font-weight:600}
+/* numbers */
+.tw{overflow-x:auto;border-top:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:var(--soft);text-align:right;padding:0;border-bottom:1px solid var(--line);vertical-align:bottom}
+th button{background:none;border:0;padding:10px 8px;text-align:right;width:100%;font-size:13px;line-height:1.25}th[aria-sort] button{color:var(--ink);font-weight:700}
+td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;padding-left:0}th:first-child button{text-align:left;padding-left:0}
+td:first-child button{border:0;background:none;padding:0;text-align:left}td:first-child b{font-weight:600;display:block}td:first-child button:hover b{text-decoration:underline}
+tr.ours td{background:#FBF4F9}tr.on td{background:var(--tint)}
+.up{color:var(--up)}.down{color:var(--down)}
+.note{font-size:13px;color:var(--soft);margin-top:10px;max-width:95ch}
+/* chart */
+.plot{position:relative;height:230px;margin-top:4px}.plot svg{width:100%;height:100%;display:block;overflow:visible}
+.plot rect.b{fill:var(--key)}.plot g:hover rect.b,.plot g:focus rect.b{fill:var(--ink)}.plot g{outline:0}.plot text{font-size:12px;fill:var(--soft)}
+#tip{position:fixed;z-index:20;background:var(--ink);color:#fff;font-size:13px;padding:8px 11px;border-radius:7px;pointer-events:none;max-width:260px}#tip b{display:block;font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:24px 16px}
+.more{display:block;margin:26px auto 0;border:1px solid var(--ink);background:#fff;border-radius:8px;padding:10px 22px;font-weight:600}.more:hover{background:var(--tint)}
+.none{padding:34px 0;color:var(--soft)}
+footer{padding:44px 0 34px;font-size:13px;color:var(--soft)}
+/* post window */
+dialog{border:0;border-radius:14px;padding:0;width:min(940px,94vw);max-height:92vh;color:var(--ink);margin:auto}dialog::backdrop{background:rgba(45,33,64,.62)}
+.post{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.post .pic{border-radius:0;aspect-ratio:auto;min-height:480px;background:var(--ink)}.post .pic img{object-fit:contain}
+.post .in{padding:24px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.close{position:absolute;right:12px;top:12px;z-index:2;border:0;background:var(--tint);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.facts b{display:block;font-size:21px;line-height:1.2}.facts span{font-size:13px;color:var(--soft)}
+.long{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;max-height:170px;overflow:auto}
+.go{background:var(--key);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px;align-self:flex-start}.go:hover{background:var(--deep)}
+.in .plot{height:130px}
+/* lock */
+#lock{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:24px}
+#lock form{background:#fff;border-radius:14px;overflow:hidden;width:min(380px,100%)}#lock form::before{content:"";display:block;height:6px;background:var(--grad)}
+#lock div{padding:26px 28px 28px;display:grid;gap:14px}#lock h1{font-size:22px}#lock label{font-size:14px}#lock input[type=password]{width:100%;margin-top:5px;font-size:16px}
+#lock button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:600}#lock .msg{color:var(--down);font-size:14px;min-height:20px}
+@media(max-width:1000px){.lead{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero .pic{aspect-ratio:4/5}.hero .txt{align-self:center}}
+@media(max-width:680px){.wrap{padding:0 16px}.bar{gap:0 14px;padding-top:10px}.bar h1{font-size:17px}.stamp{font-size:12px}nav{order:3;width:100%}nav button{min-height:44px;padding:0 0;margin-right:22px}nav button[aria-selected=true]::after{left:0;right:0}
+section{padding-top:26px}h2{font-size:20px}.runners{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero .pic{aspect-ratio:1}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.seg{max-width:100%;overflow-x:auto}.set>select,.set>input{flex:1 1 140px;min-width:0}.post{grid-template-columns:1fr}.post .pic{min-height:300px}.post .in{padding:18px}.plot{height:180px}}
+@media(prefers-reduced-motion:no-preference){.pic img{transition:transform .25s}.card:hover .pic img,.hero:hover .pic img{transform:scale(1.025)}}
+</style>
+</head>
+<body>
+<div id="lock" hidden><form><div>
+  <h1>Instagram Dashboard</h1>
+  <label>Passcode<input type="password" autocomplete="current-password" required></label>
+  <label><input type="checkbox" checked> Remember on this device</label>
+  <button>Open</button><p class="msg" role="alert"></p>
+</div></form></div>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap bar"><h1>Instagram Dashboard</h1>
+  <nav role="tablist"><button role="tab" data-g="1">Our pages</button><button role="tab" data-g="2">Political leaders</button></nav>
+  <span class="stamp" id="stamp"></span><button id="share" type="button" hidden>Copy share link</button></div></header>
+<div id="warn" class="warn" hidden><div class="wrap"></div></div>
+<main class="wrap">
+  <section>
+    <div class="head"><div><h2 id="topTitle"></h2><p id="topSub"></p></div>
+      <div class="set"><div class="seg" id="topMetric"></div><div class="seg" id="topPeriod"></div><div class="seg" id="topEach"></div></div></div>
+    <div id="top"></div>
+  </section>
+  <section>
+    <div class="head"><div><h2>Growth by account</h2><p id="tabSub"></p></div>
+      <div class="set"><div class="seg" id="with"></div><div class="seg" id="period"></div></div></div>
+    <div class="tw"><table id="tab"></table></div><p class="note" id="tabNote"></p>
+  </section>
+  <section>
+    <div class="head"><div><h2 id="dayTitle"></h2><p id="daySub"></p></div><div class="set"><select id="dayWho" aria-label="Account"></select></div></div>
+    <div class="plot" id="days"></div>
+  </section>
+  <section>
+    <div class="head"><div><h2>All posts</h2><p id="allSub"></p></div>
+      <div class="set"><select id="who" aria-label="Account"></select>
+        <select id="kind" aria-label="Type"><option value="">All types</option><option value="v">Reels and videos</option><option value="p">Photos and carousels</option></select>
+        <select id="sort" aria-label="Sort by"></select><input type="search" id="find" placeholder="Search captions" aria-label="Search captions"></div></div>
+    <div class="wall" id="wall"></div><button class="more" id="more">Show more posts</button>
+  </section>
+  <footer id="foot"></footer>
+</main></div>
+<dialog id="dlg"></dialog><div id="tip" hidden></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),IST=19800,DAY=86400;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const full=n=>n==null?"–":Math.round(n).toLocaleString("en-US");
+const num=n=>{if(n==null)return"–";n=Math.round(n);if(Math.abs(n)<10000)return n.toLocaleString("en-US");const[v,u]=Math.abs(n)<999950?[n/1e3,"K"]:Math.abs(n)<999950000?[n/1e6,"M"]:[n/1e9,"B"];return v.toFixed(1).replace(/\.0$/,"")+u};
+const MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const at=t=>new Date((t+IST)*1000);            // read with getUTC*, gives India time
+const date=(t,y)=>{const d=at(t);return d.getUTCDate()+" "+MON[d.getUTCMonth()]+(y?" "+d.getUTCFullYear():"")};
+const clock=t=>{const d=at(t),h=d.getUTCHours();return(h%12||12)+":"+String(d.getUTCMinutes()).padStart(2,"0")+(h<12?" am":" pm")};
+const iso=t=>at(t).toISOString().slice(0,10);
+const midnight=t=>Math.floor((t+IST)/DAY)*DAY-IST;
+const isoTime=s=>Date.parse(s+"T00:00:00Z")/1000-IST;
+let DB,KEY,NOW,ACC={};
+const S={g:1,metric:"v",tp:"7",each:0,period:"7",with:0,day:"",who:"",kind:"",sort:"v",find:"",shown:24,tab:null,dir:-1};
+const eng=p=>(p.l||0)+(p.m||0)+(p.r||0);
+const METRIC={v:["views","Most viewed",p=>p.v],e:["engagement","Most engagement",eng],n:["","Growing now",p=>p.gain]};
+const PERIODS={1:"24 hours",7:"7 days",30:"30 days",w:"Last week",m:"Last month"};
+
+/* ---------- periods: [start,end,previous start,previous end] */
+function range(p){
+  if(p==="w"){const t=midnight(NOW),wd=(at(t).getUTCDay()+6)%7,e=t-wd*DAY;return[e-7*DAY,e,e-14*DAY,e-7*DAY]}
+  if(p==="m"){const d=at(NOW),f=k=>Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1)/1000-IST;return[f(-1),f(0),f(-2),f(-1)]}
+  const n=+p*DAY;return[NOW-n,NOW+1,NOW-2*n,NOW-n]}
+const words=p=>{const[a,b]=range(p);return p==="1"?"Posted in the last 24 hours":`Posted ${date(a)} to ${date(p==="w"||p==="m"?b-1:NOW,1)}`};
+const inRange=(a,b,hs)=>DB.posts.filter(p=>p.t>=a&&p.t<b&&hs.has(p.a));
+const group=g=>DB.accounts.filter(a=>a.g===g);
+
+/* ---------- pictures */
+const cache=new Map();
+const seen="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);load(e.target)}}),{rootMargin:"300px"}):null;
+async function name(u){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(u));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,20)}
+async function picture(p){
+  if(!cache.has(p.u))cache.set(p.u,(async()=>{
+    if(window.PREVIEW)return PREVIEW_PIC(p);
+    const r=await fetch("t/"+await name(p.u));if(!r.ok)throw 0;
+    return URL.createObjectURL(new Blob([await open_(KEY,await r.arrayBuffer())],{type:"image/webp"}))})());
+  return cache.get(p.u)}
+async function load(el){const p=DB.posts[el.dataset.p];try{const src=await picture(p),im=new Image();im.alt="";im.src=src;await im.decode();el.append(im)}catch{el.querySelector("i").textContent="Picture not available"}}
+const pic=(p,rank)=>`<div class="pic" data-p="${p.x}"><i style="font-style:normal">${p.i?"":"Picture not available"}</i></div>`.replace("</div>",(rank?`<span class="n" style="z-index:1">${rank}</span>`:"")+`<span class="k" style="z-index:1">${p.k}</span></div>`);
+const watch=root=>root.querySelectorAll(".pic[data-p]").forEach(e=>{if(DB.posts[e.dataset.p].i)seen?seen.observe(e):load(e)});
+
+/* ---------- parts */
+function seg(id,opts,key,then){const el=$(id);el.innerHTML=Object.entries(opts).map(([k,v])=>`<button aria-pressed="${String(S[key])===k}" data-k="${k}">${v}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;S[key]=typeof S[key]==="number"?+b.dataset.k:b.dataset.k;then()}}
+function segOrdered(id,keys,names,key,then){const el=$(id);el.innerHTML=keys.map(k=>`<button aria-pressed="${S[key]===k}" data-k="${k}">${names[k]}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(b){S[key]=b.dataset.k;then()}}}
+const gain=p=>p.gain>0?`<span class="gain">+${num(p.gain)} since yesterday</span>`:"";
+function value(p,m){const[unit,,f]=METRIC[m];if(m==="n")return`+${num(p.gain)}<small>${p.v!=null?"views":"engagement"} since yesterday</small>`;
+  if(m==="v"&&p.v==null)return`${num(eng(p))}<small>engagement</small>`;return`${num(f(p))}<small>${unit}</small>`}
+const card=(p,rank,m)=>`<button class="card" data-open="${p.x}">${pic(p,rank)}<div class="val">${value(p,m)}</div><div class="who">${esc(ACC[p.a].name)}</div><div class="sub">${date(p.t)}, ${clock(p.t)}${m!=="n"&&p.gain>0?"<br>"+gain(p):""}</div><div class="cap">${esc(p.c||"No caption")}</div></button>`;
+
+function drawTop(){
+  segOrdered("#topMetric",["v","e","n"],{v:"Most viewed",e:"Most engagement",n:"Growing now"},"metric",drawTop);
+  segOrdered("#topPeriod",["1","7","30","w","m"],PERIODS,"tp",drawTop);
+
+  seg("#topEach",S.g===1?{0:"Overall",1:"One per page"}:{0:"Overall",1:"One per leader"},"each",drawTop);
+  const f=METRIC[S.metric][2],[a,b]=range(S.tp),hs=new Set(group(S.g).map(x=>x.h));
+  let list=inRange(a,b,hs).filter(p=>f(p)>0).sort((x,y)=>f(y)-f(x));
+  if(S.each){const had=new Set;list=list.filter(p=>!had.has(p.a)&&had.add(p.a))}
+  list=list.slice(0,9);
+  $("#topTitle").textContent=S.metric==="n"?"Growing now":METRIC[S.metric][1]+({1:" in 24 hours",7:" in 7 days",30:" in 30 days",w:" last week",m:" last month"})[S.tp];
+  $("#topSub").textContent=words(S.tp)+(S.metric==="v"?". Instagram gives views only for reels and videos":"");
+  const el=$("#top"),h=list[0];
+  el.innerHTML=!h?`<p class="none">${S.metric==="n"?"Growth since yesterday shows after two days of updates.":"No posts in this period."}</p>`:
+   `<div class="lead"><button class="hero" data-open="${h.x}">${pic(h,1)}<div class="txt"><div class="big">${value(h,S.metric)}</div><div class="who" style="margin-top:10px;font-size:17px">${esc(ACC[h.a].name)}</div>
+    <div class="sub">${date(h.t)}, ${clock(h.t)}</div><div class="cap" style="-webkit-line-clamp:3;margin-top:8px">${esc(h.c||"No caption")}</div>
+    <div class="sub" style="margin-top:10px">${num(h.l)} likes, ${num(h.m)} comments${h.r!=null?`, ${num(h.r)} reposts`:""}</div></div></button>
+    <div class="runners">${list.slice(1).map((p,i)=>card(p,i+2,S.metric)).join("")}</div></div>`;
+  watch(el)}
+
+function followers(a,s,e){ // counts saved nearest to the start and end
+  const f=a.f;if(!f.length)return{};const near=t=>f.reduce((x,y)=>Math.abs(isoTime(y[0])-t)<Math.abs(isoTime(x[0])-t)?y:x);
+  const last=e>=NOW?f[f.length-1]:near(e),first=near(s);if(first[0]>=last[0])return{n:last[1]};
+  return{n:last[1],d:last[1]-first[1],pc:first[1]?100*(last[1]-first[1])/first[1]:null,from:first[0],part:Math.abs(isoTime(first[0])-midnight(s))>1.5*DAY}}
+function stats(a,p){const[s,e,ps,pe]=range(p),hs=new Set([a.h]),now=inRange(s,e,hs),old=inRange(ps,pe,hs);
+  const sum=(l,f)=>l.reduce((x,y)=>x+(f(y)||0),0),v=sum(now,x=>x.v),en=sum(now,eng),f=followers(a,s,e);
+  // Newer posts have had less time to collect views. So for rolling periods, the earlier posts are counted with the numbers they had
+  // that many days ago. Finished weeks and months are compared as they stand.
+  const roll=p==="7"||p==="30",then=iso(NOW-(+p||0)*DAY),known=a.since&&a.since<=ps+DAY&&(!roll||a.f.length&&a.f[0][0]<=then)&&p!=="1";
+  const was=(x,k)=>{if(!roll)return k===1?x.v:eng(x);const h=x.h.filter(y=>y[0]<=then).pop();return h?h[k]:0},ch=(n,o)=>known&&o?100*(n-o)/o:null;
+  return{a,f,n:f.n,d:f.d,pc:f.pc,posts:now.length,vids:now.filter(x=>x.k==="Reel"||x.k==="Video").length,v:now.some(x=>x.v!=null)?v:now.length?null:0,vc:ch(v,sum(old,x=>was(x,1))),e:en,ec:ch(en,sum(old,x=>was(x,2))),
+    avg:now.length?en/now.length:null,rate:now.length&&f.n?100*en/now.length/f.n:null}}
+const COLS=[["name","Account"],["n","Followers"],["d","Followers gained"],["pc","Follower growth"],["posts","Posts"],["vids","Videos"],["v","Views"],["vc","Change in views"],["e","Engagement"],["ec","Change in engagement"],["avg","Engagement per post"],["rate","Engagement rate"]];
+const sign=(v,d=0,u="%")=>{if(v==null)return"–";const t=u?v.toFixed(d):num(v);return`<span class="${v>0?"up":v<0?"down":""}">${v>0?"+":""}${t.replace("-","−")}${u}</span>`};
+function drawTable(){
+  const leaders=S.g===2;$("#with").hidden=!leaders;if(leaders)seg("#with",{0:"Leaders only",1:"With our pages"},"with",drawTable);
+  segOrdered("#period",["1","7","30","w","m"],PERIODS,"period",()=>{drawTable();drawDays();S.shown=24;drawWall()});
+  const[s,e,ps,pe]=range(S.period);
+  let rows=[...group(S.g),...(leaders&&S.with?group(1):[])].map(a=>stats(a,S.period));
+  if(S.tab)rows.sort((x,y)=>S.tab==="name"?S.dir*-1*x.a.name.localeCompare(y.a.name):(x[S.tab]==null)-(y[S.tab]==null)||S.dir*(x[S.tab]-y[S.tab]));
+  $("#tabSub").textContent=words(S.period)+", compared with "+(S.period==="1"?"the 24 hours before":date(ps)+" to "+date(pe-1));
+  $("#tab").innerHTML="<thead><tr>"+COLS.map(([k,t])=>`<th${S.tab===k?` aria-sort="${S.dir<0?"descending":"ascending"}"`:""}><button data-c="${k}">${t}${S.tab===k?(S.dir<0?" ↓":" ↑"):""}</button></th>`).join("")+"</tr></thead><tbody>"+
+   rows.map(r=>`<tr class="${leaders&&r.a.g===1?"ours":""} ${S.who===r.a.h?"on":""}"><td><button data-who="${r.a.g===S.g?r.a.h:""}"><b>${esc(r.a.name)}</b><span class="sub">${esc(r.a.error||r.a.role||"@"+r.a.h)}</span></button></td>
+    <td title="${full(r.n)}">${num(r.n)}</td><td>${sign(r.d,0,"")}${r.f.part?"*":""}</td><td>${sign(r.pc,2)}${r.f.part&&r.pc!=null?"*":""}</td><td>${r.posts}</td><td>${r.vids}</td><td title="${full(r.v)}">${num(r.v)}</td><td>${sign(r.vc)}</td>
+    <td title="${full(r.e)}">${num(r.e)}</td><td>${sign(r.ec)}</td><td>${num(r.avg)}</td><td>${r.rate==null?"–":r.rate.toFixed(2)+"%"}</td></tr>`).join("")+"</tbody>";
+  const part=rows.filter(r=>r.f.part).map(r=>r.f.from).sort()[0],none=rows.every(r=>r.d==null),ap=rows.filter(r=>r.a.apify).map(r=>r.a.name);
+  $("#tabNote").textContent="Engagement = likes + comments + reposts. Engagement rate = engagement per post as a share of followers."+
+   (part?` * Followers are counted from ${date(isoTime(part),1)}, when saving began.`:"")+(none?" Followers gained can be shown only for days after saving began.":"")+(rows.every(r=>r.ec==null)&&S.period!=="1"?` Change needs older numbers, so it shows ${S.period==="7"||S.period==="30"?`after ${S.period} days of updates`:"once the earlier period is saved"}.`:"")+(ap.length?` Reposts are not available for ${ap.join(", ")}.`:"")}
+
+/* ---------- columns */
+function columns(el,data,unit){ // data: [label, value, tooltip lines]
+  const W=el.clientWidth||600,H=el.clientHeight,B=22,T=18,n=data.length,top=Math.max(...data.map(d=>d[1]),1),w=W/n,bw=Math.min(w-2,46),every=Math.ceil(n/(W/52)),mx=data.findIndex(d=>d[1]===top);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(unit)}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="#BFAFCB"/>`+data.map((d,i)=>{const h=d[1]?Math.max(2,(H-B-T)*d[1]/top):0,x=i*w+(w-bw)/2,y=H-B-h,r=Math.min(4,h,bw/2);
+    return`<g tabindex="0" data-i="${i}"><rect x="${i*w}" y="0" width="${w}" height="${H-B}" fill="transparent"/>${h?`<rect class="b" x="${x}" y="${y}" width="${bw}" height="${h}" rx="${r}"/><rect class="b" x="${x}" y="${H-B-Math.min(h/2,5)}" width="${bw}" height="${Math.min(h/2,5)}"/>`:""}${(i===mx||i===n-1&&w>40||w>58)&&d[1]?`<text x="${i*w+w/2}" y="${y-6}" text-anchor="middle" style="fill:#2D2140">${num(d[1])}</text>`:""}${i%every===0?`<text x="${i*w+w/2}" y="${H-5}" text-anchor="middle">${d[0]}</text>`:""}</g>`}).join("")+"</svg>";
+  const tip=$("#tip"),show=g=>{const d=data[g.dataset.i],r=g.getBoundingClientRect(),bar=g.querySelector(".b"),y=(bar||g).getBoundingClientRect().top;tip.innerHTML=`<b>${full(d[1])} ${unit}</b>${d[2]}`;(el.closest("dialog")||document.body).append(tip);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-22)+"px"};
+  el.querySelectorAll("g").forEach(g=>{g.onmouseenter=g.onfocus=g.onclick=()=>show(g);g.onmouseleave=g.onblur=()=>tip.hidden=true})}
+const options=(first,sel)=>`<option value="">${first}</option>`+group(S.g).map(a=>`<option value="${a.h}"${sel===a.h?" selected":""}>${esc(a.name)}</option>`).join("");
+function drawDays(){
+  $("#dayWho").innerHTML=options(S.g===1?"All our pages":"All leaders",S.day);$("#dayWho").onchange=e=>{S.day=e.target.value;drawDays()};
+  const p=S.period==="1"?"7":S.period;let[a,b]=range(p);const hs=new Set(S.day?[S.day]:group(S.g).map(x=>x.h));
+  const start=midnight(a)+(p==="7"||p==="30"?DAY:0),data=[];
+  for(let t=start;t<b;t+=DAY){const l=inRange(t,t+DAY,hs),v=l.reduce((s,x)=>s+(x.v||0),0);data.push([date(t),v,`${date(t)}: ${l.length} post${l.length===1?"":"s"}, ${num(l.reduce((s,x)=>s+eng(x),0))} engagement`])}
+  $("#dayTitle").textContent="Views by posting day";$("#daySub").textContent=(S.day?ACC[S.day].name:S.g===1?"All our pages":"All leaders")+". Views so far on the posts published each day";
+  columns($("#days"),data,"views")}
+
+/* ---------- all posts */
+const SORT={v:["Most viewed",p=>p.v??-1],e:["Most engagement",eng],l:["Most liked",p=>p.l||0],m:["Most comments",p=>p.m||0],n:["Growing now",p=>p.gain||0],t:["Newest first",p=>p.t]};
+function drawWall(){
+  $("#who").innerHTML=options(S.g===1?"All pages":"All leaders",S.who);$("#sort").innerHTML=Object.entries(SORT).map(([k,v])=>`<option value="${k}"${S.sort===k?" selected":""}>${v[0]}</option>`).join("");$("#kind").value=S.kind;
+  const[a,b]=range(S.period),hs=new Set(S.who?[S.who]:group(S.g).map(x=>x.h)),q=S.find.toLowerCase(),f=SORT[S.sort][1];
+  const list=inRange(a,b,hs).filter(p=>(!S.kind||(S.kind==="v")===(p.k==="Reel"||p.k==="Video"))&&(!q||p.c.toLowerCase().includes(q))).sort((x,y)=>f(y)-f(x)||eng(y)-eng(x));
+  $("#allSub").textContent=`${words(S.period)}. ${list.length.toLocaleString("en-US")} post${list.length===1?"":"s"}`;
+  const m=S.sort==="n"?"n":S.sort==="v"||S.sort==="t"?"v":"e",el=$("#wall");
+  el.innerHTML=list.slice(0,S.shown).map(p=>card(p,0,m==="n"&&!(p.gain>0)?"v":m)).join("")||'<p class="none" style="grid-column:1/-1">No posts match.</p>';
+  $("#more").hidden=list.length<=S.shown;watch(el)}
+
+/* ---------- one post */
+function openPost(p){
+  const d=$("#dlg"),isV=p.v!=null,k=isV?1:2,cur=[iso(NOW),p.v||0,eng(p)];
+  let h=p.h.filter(x=>x[0]<cur[0]).concat([cur]);if(h.length>14)h=h.slice(-14);
+  const fact=(v,t)=>`<div><b title="${full(v)}">${num(v)}</b><span>${t}</span></div>`;
+  d.innerHTML=`<button class="close" aria-label="Close">×</button><div class="post">${pic(p)}<div class="in"><div><div style="font-size:19px;font-weight:700">${esc(ACC[p.a].name)}</div><div class="sub">${date(p.t,1)}, ${clock(p.t)}</div></div>
+   <div class="facts">${isV?fact(p.v,"Views"):""}${fact(p.l,"Likes")}${fact(p.m,"Comments")}${fact(p.r,"Reposts")}${fact(eng(p),"Engagement")}${p.gain>0?`<div><b class="up">+${num(p.gain)}</b><span>${isV?"Views":"Engagement"} since yesterday</span></div>`:""}</div>
+   ${h.length>1?`<div><div style="font-weight:600">${isV?"Views":"Engagement"} on each day checked</div><div class="plot"></div></div>`:""}
+   <div class="long">${esc(p.c||"No caption")}</div><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Open on Instagram</a></div></div>`;
+  d.showModal();watch(d);if(h.length>1)columns(d.querySelector(".plot"),h.map(x=>[date(isoTime(x[0])),x[k],date(isoTime(x[0]),1)]),isV?"views":"engagement")}
+
+/* ---------- start */
+function draw(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.g===S.g));drawTop();drawTable();drawDays();drawWall()}
+function start(db){
+  DB=db;NOW=db.updated;const today=iso(NOW);
+  db.accounts.forEach(a=>ACC[a.h]=a);
+  db.posts.forEach((p,x)=>{p.x=x;const k=p.v!=null?1:2,last=p.h.filter(h=>h[0]<today).pop(),cur=k===1?p.v:eng(p);
+    p.gain=last?Math.max(0,cur-last[k]):p.t>=NOW-DAY?cur:0});
+  if(!db.posts.some(p=>p.h[0]&&p.h[0][0]<today))db.posts.forEach(p=>p.gain=0);
+  $("#lock").hidden=true;$("#app").hidden=false;$("#stamp").textContent=`Updated ${date(NOW,1)}, ${clock(NOW)}`;
+  const w=[],old=(Date.now()/1000-NOW)/DAY,bad=db.accounts.filter(a=>a.error).map(a=>a.name);
+  if(window.PREVIEW)w.push("Preview: every number and picture here is invented, only to show how the dashboard works.");
+  else if(old>1.2)w.push(`These numbers are ${Math.floor(old)} day${old<2?"":"s"} old. The automatic update has stopped.`);
+  if(db.key_days!=null&&db.key_days<=10)w.push(`The Instagram key stops working in ${db.key_days} days. Renew it.`);
+  if(bad.length)w.push(`Not updated in the last run: ${bad.join(", ")}.`);
+  $("#warn").hidden=!w.length;$("#warn div").textContent=w.join(" ");
+  $("#foot").textContent="Numbers are updated four times a day. Posts from the last 65 days are checked again every day, and those from the last 10 days at every update. Shares and saves are not given by Instagram for these accounts.";
+  draw()}
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.g!==S.g){Object.assign(S,{g:+b.dataset.g,day:"",who:"",tab:null,shown:24});draw();scrollTo(0,0)}};
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)return openPost(DB.posts[o.dataset.open]);
+  const w=e.target.closest("[data-who]");if(w&&w.dataset.who){S.who=S.day=w.dataset.who;S.shown=24;drawTable();drawDays();drawWall();$("#who").scrollIntoView({behavior:"smooth",block:"center"})}
+  if(e.target.closest(".close")||e.target===$("#dlg"))$("#dlg").close()});
+$("#dlg").addEventListener("close",()=>$("#tip").hidden=true);
+$("#tab").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const k=b.dataset.c;if(S.tab!==k){S.tab=k;S.dir=-1}else if(S.dir<0)S.dir=1;else S.tab=null;drawTable()});
+$("#who").onchange=e=>{S.who=e.target.value;S.shown=24;drawTable();drawWall()};$("#kind").onchange=e=>{S.kind=e.target.value;S.shown=24;drawWall()};
+$("#sort").onchange=e=>{S.sort=e.target.value;S.shown=24;drawWall()};$("#find").oninput=e=>{S.find=e.target.value;S.shown=24;drawWall()};$("#more").onclick=()=>{S.shown+=24;drawWall()};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>DB&&drawDays(),150)});
+
+/* ---------- lock */
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(key,buf){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12))}
+const aes=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+const store={get(){try{return localStorage.getItem("dash-pass")}catch{}},set(v){try{v?localStorage.setItem("dash-pass",v):localStorage.removeItem("dash-pass")}catch{}}};
+// The share link carries the passcode after the #. Browsers never send that part to the server.
+const shareLink=()=>location.origin+location.pathname+"#"+encodeURIComponent(PASS);
+let PASS="";
+async function unlock(code){
+  const r=await fetch("key.json",{cache:"no-cache"});if(!r.ok)throw"The first update has not finished yet. Try again in a few minutes.";const k=await r.json();
+  const pass=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const wrap=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:un64(k.salt),iterations:k.rounds},pass,{name:"AES-GCM",length:256},false,["decrypt"]);
+  let raw;try{raw=await open_(wrap,un64(k.key))}catch{throw"That passcode is not right."}
+  KEY=await aes(raw);const f=await fetch("data.bin",{cache:"no-cache"});if(!f.ok)throw 0;const zip=await open_(KEY,await f.arrayBuffer());
+  const db=JSON.parse(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  PASS=code;$("#share").hidden=false;start(db)}
+$("#share").onclick=async()=>{const b=$("#share");try{await navigator.clipboard.writeText(shareLink());b.textContent="Link copied"}catch{prompt("Copy this link",shareLink())}setTimeout(()=>b.textContent="Copy share link",2500)};
+async function boot(){
+  if(window.PREVIEW)return start(PREVIEW);
+  const msg=$("#lock .msg"),btn=$("#lock button"),said=x=>typeof x==="string"?x:"The dashboard could not be opened. Check your internet and try again.";
+  let hash="";try{hash=decodeURIComponent(location.hash.slice(1))}catch{}
+  for(const code of new Set([hash,store.get()])){if(!code)continue;
+    try{await unlock(code);store.set(code);return}catch(x){if(code===hash)msg.textContent=x==="That passcode is not right."?"This link no longer works. Ask for a new one.":said(x)}}
+  $("#lock").hidden=false;$("#lock form").onsubmit=async e=>{e.preventDefault();msg.textContent="";btn.disabled=true;btn.textContent="Opening";
+    const code=$("#lock input").value.trim();
+    try{await unlock(code);store.set($("#lock [type=checkbox]").checked?code:"")}
+    catch(x){msg.textContent=said(x);btn.disabled=false;btn.textContent="Open"}}}
+addEventListener("hashchange",()=>location.reload());
+/*PREVIEW*/boot();
+</script>
+</body>
+</html>
