@@ -1,17 +1,9 @@
 name: Update dashboard
 on:
   schedule:
-    # A backup. The office laptop starts the updates between 11:15 am and 7 pm India time.
-    # GitHub may start these hours late; collect.py skips the ones that come at a bad moment.
-    # Morning, so the dashboard is fresh by 10:30 am: 5:17, 6:02, 6:47, 7:37 and 8:28 am India time.
-    # Several tries, because each can start late. After one has run, any within the next hour are skipped.
-    - cron: "47 23 * * *"
-    - cron: "32 0 * * *"
-    - cron: "17 1 * * *"
-    - cron: "7 2 * * *"
-    - cron: "58 2 * * *"
-    # Rest of the day: 11:47 am, 2:47, 5:47 and 8:47 pm, and 12:47 am
-    - cron: "17 6,9,12,15,19 * * *"
+    # Tries every hour, because GitHub starts these late and sometimes misses one.
+    # collect.py reads Instagram only if about two hours have passed, and never near the 10 am PDF report.
+    - cron: "23 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
