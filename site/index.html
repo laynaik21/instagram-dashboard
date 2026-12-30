@@ -334,7 +334,7 @@ function start(db){
   if(bad.length)w.push(`Not updated in the last run: ${bad.join(", ")}.`);
   if(soon.length)w.push(`Still loading: ${soon.join(", ")}. Their posts arrive in the next updates.`);
   $("#warn").hidden=!w.length;$("#warn div").textContent=w.join(" ");
-  $("#foot").textContent="Numbers are updated seven times a day. Posts from the last 7 days are checked at every update, and those from the last 65 days about once a day. Shares and saves are not given by Instagram for these accounts.";
+  $("#foot").textContent="Numbers are updated several times a day, mostly between 11 am and 7 pm. Posts from the last 7 days are checked at every update, and those from the last 65 days about once a day. Shares and saves are not given by Instagram for these accounts.";
   draw()}
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.g!==S.g){openPick(false);Object.assign(S,{g:+b.dataset.g,day:"",who:"",tab:null,shown:24});draw();scrollTo(0,0)}};
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)return openPost(DB.posts[o.dataset.open]);

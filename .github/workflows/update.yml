@@ -1,8 +1,8 @@
 name: Update dashboard
 on:
   schedule:
-    # India time: 12:47, 3:47 and 6:47 am, then 11:47 am, 2:47, 5:47 and 8:47 pm.
-    # Nothing runs close to 10 am, because the daily PDF report uses the same Instagram limit.
+    # A backup. The office laptop starts the updates between 11:15 am and 7 pm India time.
+    # GitHub may start these hours late; collect.py skips the ones that come at a bad moment.
     - cron: "17 1,6,9,12,15,19,22 * * *"
   workflow_dispatch:
   push:
@@ -38,6 +38,7 @@ jobs:
           ACCOUNTS: ${{ secrets.ACCOUNTS }}
           DASH_PASSCODE: ${{ secrets.DASH_PASSCODE }}
           DASH_OLD_PASSCODE: ${{ secrets.DASH_OLD_PASSCODE }}
+          STARTED_BY: ${{ github.event_name }}
         run: python collect.py ${{ github.event_name == 'push' && '--build-only' || '' }}
       - name: Save the data
         if: github.event_name != 'push'

@@ -357,6 +357,19 @@ def update(env, key):
     print(f"{len(posts)} posts saved")
 
 
+def hold_back(key):
+    """GitHub often starts its own schedule hours late. Skip it if an update has just run, or near the 10 am PDF report,
+    because both use the same hourly Instagram limit. Updates started from the office laptop are not held back."""
+    now, path = datetime.now(IST), DATA / "data.bin"
+    if 9 * 60 <= now.hour * 60 + now.minute < 10 * 60 + 45:
+        return "it is close to the 10 am report"
+    if path.exists():
+        last = json.loads(gzip.decompress(unseal(key, path.read_bytes())))["updated"]
+        if now.timestamp() - last < 55 * 60:
+            return "an update ran in the last hour"
+    return None
+
+
 def build():
     shutil.rmtree(SITE, ignore_errors=True)
     shutil.copytree(HERE / "site", SITE)
@@ -376,7 +389,12 @@ def main():
                 raise Stop("These GitHub secrets are missing: " + ", ".join(missing))
             if len(env["DASH_PASSCODE"]) < 12:
                 raise Stop("DASH_PASSCODE must have at least 12 characters, because the locked data can be downloaded by anyone.")
-            update(env, load_key(env))
+            key = load_key(env)
+            why = hold_back(key) if env.get("STARTED_BY") == "schedule" else None
+            if why:
+                print(f"Not reading Instagram now: {why}.")
+            else:
+                update(env, key)
         build()
         return 0
     except Stop as e:
