@@ -3,7 +3,15 @@ on:
   schedule:
     # A backup. The office laptop starts the updates between 11:15 am and 7 pm India time.
     # GitHub may start these hours late; collect.py skips the ones that come at a bad moment.
-    - cron: "17 1,6,9,12,15,19,22 * * *"
+    # Morning, so the dashboard is fresh by 10:30 am: 5:17, 6:02, 6:47, 7:37 and 8:28 am India time.
+    # Several tries, because each can start late. After one has run, any within the next hour are skipped.
+    - cron: "47 23 * * *"
+    - cron: "32 0 * * *"
+    - cron: "17 1 * * *"
+    - cron: "7 2 * * *"
+    - cron: "58 2 * * *"
+    # Rest of the day: 11:47 am, 2:47, 5:47 and 8:47 pm, and 12:47 am
+    - cron: "17 6,9,12,15,19 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,7 +28,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - name: Get the saved data
@@ -55,8 +63,15 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before publishing again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
       - name: Keep the schedule switched on
-        if: github.event_name != 'push'
+        if: always() && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
