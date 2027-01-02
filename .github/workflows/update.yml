@@ -2,7 +2,7 @@ name: Update dashboard
 on:
   schedule:
     # Tries every hour, because GitHub starts these late and sometimes misses one.
-    # collect.py reads Instagram only if about two hours have passed, and never near the 10 am PDF report.
+    # collect.py reads Instagram only if about two hours have passed, and never near the 9 am PDF report.
     - cron: "23 * * * *"
   workflow_dispatch:
   push:
